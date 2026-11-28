@@ -10,6 +10,12 @@
 </p>
 
 <p align="center">
+  <a href="https://emilianohtoro-dev.github.io/cadm-analytics-pro/" target="_blank">
+    <img src="https://img.shields.io/badge/%F0%9F%8C%90%20VER%20APP%20EN%20VIVO-GitHub%20Pages%20(Demo%20Interactiva)-D91E2A?style=for-the-badge" alt="Ver App en Vivo">
+  </a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Categor%C3%ADa-Superior%202026%20(CABB%20%2F%20FEBAMBA)-D91E2A?style=flat-square" alt="Superior 2026 CABB FEBAMBA">
   <img src="https://img.shields.io/badge/Python-3.10%2B%20(Pipeline%20ETL%20%26%20REST)-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/Frontend-HTML5%20%7C%20Tailwind%20CSS%20%7C%20ES6%2B-0F172A?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="Frontend Stack">
