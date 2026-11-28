@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#D91E2A" />
+  <title>C.A.D.M. Analytics Pro v3.5 | Datos Oficiales CABB / FEBAMBA Superior 2026</title>
+  <link rel="manifest" href="manifest.json" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- ExcelJS para exportación nativa .XLSX con diseño profesional, colores y múltiples hojas -->
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cadm: {
+              red: '#D91E2A',
+              darkRed: '#9E111A',
+              black: '#0D0F12',
+              card: '#131720',
+              border: '#222938'
+            },
+            febamba: {
+              blue: '#005596',
+              red: '#E31B23',
+              light: '#38BDF8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=3.7" />
+  <script src="data.js?v=3.7"></script>
+</head>
+
+<body class="min-h-screen flex flex-col lg:flex-row selection:bg-cadm-red selection:text-white pb-16 lg:pb-0">
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2.5 no-print"></div>
+
+  <!-- =====================================================================
+       SIDEBAR IZQUIERDO (SUITE DEPORTIVA CABB / FEBAMBA 2026)
+       ===================================================================== -->
+  <aside id="sidebar" class="w-full lg:w-72 bg-[#0B0F17] border-b lg:border-b-0 lg:border-r border-slate-800/80 flex flex-col justify-between shrink-0 lg:fixed lg:inset-y-0 lg:left-0 z-50">
+    <div class="overflow-y-auto">
+      <!-- Cabecera de Identidad con Escudos Oficiales C.A.D.M. + FEBAMBA -->
+      <div class="p-4 border-b border-slate-800/80 bg-gradient-to-b from-cadm-red/15 via-transparent to-transparent">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-12 h-12 rounded-xl bg-white/95 p-1 shadow-lg shadow-cadm-red/20 border border-cadm-red/40 flex items-center justify-center shrink-0">
+              <img src="1001003838.png" onerror="this.onerror=null; this.src=CADM_SVG_DATA_URI;" alt="Escudo C.A.D.M." class="w-full h-full object-contain" />
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold tracking-wider uppercase px-1.5 py-0.5 rounded bg-cadm-red text-white">C.A.D.M.</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">CABB 2026</span>
+              </div>
+              <h1 class="text-sm font-bold text-white leading-tight mt-0.5">Defensores de Moreno</h1>
+              <p class="text-[11px] text-slate-400">MM · Superior 2026 FEBAMBA</p>
+            </div>
+          </div>
+
+          <div class="w-12 h-12 rounded-xl bg-white p-1 shadow-md border border-febamba-blue/40 flex items-center justify-center shrink-0" title="Estadísticas Oficiales CABB / FEBAMBA 2026">
+            <img src="1001003839.jpg" onerror="this.onerror=null; this.src=FEBAMBA_SVG_DATA_URI;" alt="Logo FEBAMBA" class="w-full h-full object-contain rounded" />
+          </div>
+        </div>
+
+        <!-- Buscador Rápido Command Palette (Ctrl+K) -->
+        <button onclick="toggleCommandPalette()" class="w-full mb-2.5 flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 text-xs text-slate-400 transition-colors">
+          <span class="flex items-center gap-2">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-cadm-red"></i>
+            <span>Buscar jugador o acta CABB...</span>
+          </span>
+          <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-slate-950 text-slate-300 rounded border border-slate-700">Ctrl+K</kbd>
+        </button>
+
+        <!-- Resumen Estratégico Torneo Superior 2026 -->
+        <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-2.5 text-[11px]">
+          <div class="flex items-center justify-between text-slate-300 font-medium mb-1">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Torneo Superior 2026
+            </span>
+            <span class="font-mono text-[10px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">CABB · FEBAMBA</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-400 font-mono text-[10px]">
+            <span>Actas: <strong class="text-emerald-400">4G - 1P (80%)</strong></span>
+            <span>·</span>
+            <span>Tabla: <strong class="text-sky-400">6° (27 PTS)</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menú de Navegación por Módulos Estratégicos -->
+      <div class="p-3">
+        <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Módulos de Análisis Táctico</p>
+        <nav class="space-y-1">
+          <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn active w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs sm:text-sm text-slate-300 hover:bg-slate-800/60 transition-all">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 text-cadm-red"></i>
+              <span>Dashboard Actas CABB</span>
+            </span>
+            <span class="text-[10px] font-mono bg-cadm-red/20 text-red-300 px-1.5 py-0.5 rounded">ACTAS</span>
+          </button>
+
+          <button onclick="switchTab('torneo')" id="nav-torneo" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs sm:text-sm text-slate-300 hover:bg-slate-800/60 transition-all">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="trophy" class="w-4 h-4 text-yellow-400"></i>
+              <span>Tabla & Temporada (37 PJ)</span>
+            </span>
+            <span class="text-[10px] font-mono bg-yellow-500/20 text-yellow-300 px-1.5 py-0.5 rounded">2026</span>
+          </button>
+
+          <button onclick="switchTab('cancha')" id="nav-cancha" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs sm:text-sm text-slate-300 hover:bg-slate-800/60 transition-all">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="compass" class="w-4 h-4 text-rose-400"></i>
+              <span>Pizarra & Quintetos (5)</span>
+            </span>
+            <span class="text-[10px] font-mono bg-rose-500/20 text-rose-300 px-1.5 py-0.5 rounded">CANCHA</span>
+          </button>
+
+          <button onclick="switchTab('comparador')" id="nav-comparador" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs sm:text-sm text-slate-300 hover:bg-slate-800/60 transition-all">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="git-compare" class="w-4 h-4 text-purple-400"></i>
+              <span>Comparador Cara a Cara</span>
+            </span>
+            <span class="text-[10px] font-mono bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded">VS</span>
+          </button>
+
+          <button onclick="switchTab('rotacion')" id="nav-rotacion" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs sm:text-sm text-slate-300 hover:bg-slate-800/60 transition-all">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
+              <span>Impacto x 40m & Rotación</span>
+            </span>
+            <span class="text-[10px] font-mono bg-amber-500/15 text-amber-300 px-1.5 py-0.5 rounded">40 MIN</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Calculadora Rápida de True Shooting % para el DT -->
+      <div class="px-3.5 py-2.5 mx-3 mb-3 rounded-xl bg-slate-900/90 border border-slate-800/90">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-bold text-white flex items-center gap-1.5">
+            <i data-lucide="calculator" class="w-3.5 h-3.5 text-cadm-red"></i>
+            Calculadora True Shooting %
+          </span>
+          <span class="text-[10px] font-mono text-slate-400">1 decimal</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 mb-1.5">
+          <div>
+            <label class="text-[10px] text-slate-400 block">PTS</label>
+            <input id="sim-pts" type="number" value="20" min="0" oninput="calcularSimuladorTS()" class="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-xs font-mono text-white focus:border-cadm-red focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400 block">FGA (2P+3P)</label>
+            <input id="sim-fga" type="number" value="10" min="1" oninput="calcularSimuladorTS()" class="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-xs font-mono text-white focus:border-cadm-red focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400 block">FTA (Libres)</label>
+            <input id="sim-fta" type="number" value="11" min="0" oninput="calcularSimuladorTS()" class="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-xs font-mono text-white focus:border-cadm-red focus:outline-none" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1 border-t border-slate-800 text-xs">
+          <span class="text-slate-400 text-[11px]">TS% (Ej. Espósito vs UNLaM):</span>
+          <span id="sim-ts-output" class="font-mono font-bold text-emerald-400 text-sm">67.4% (Élite)</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       CONTENIDO PRINCIPAL (TOPBAR + 7 MÓDULOS DE APLICACIÓN)
+       ===================================================================== -->
+  <main id="main-content" class="flex-1 lg:ml-72 flex flex-col min-h-screen">
+
+    <!-- Encabezado exclusivo para Impresión PDF (Historia 6) -->
+    <div class="print-header hidden items-center justify-between border-b-2 border-slate-800 pb-4 mb-6">
+      <div class="flex items-center gap-4">
+        <img src="1001003838.png" onerror="this.onerror=null; this.src=CADM_SVG_DATA_URI;" alt="C.A.D.M." class="w-16 h-16 object-contain" />
+        <div>
+          <h1 class="text-xl font-black uppercase">Club Atlético Defensores de Moreno (C.A.D.M.)</h1>
+          <p class="text-sm text-slate-600">Planilla Táctica Oficial CABB / FEBAMBA – Mayores Masculino Superior 2026</p>
+          <p class="text-xs text-slate-500 font-mono mt-0.5" id="print-subtitle-filter">Filtro aplicado: 5 Partidos Oficiales CABB 2026</p>
+        </div>
+      </div>
+      <img src="1001003839.jpg" onerror="this.onerror=null; this.src=FEBAMBA_SVG_DATA_URI;" alt="FEBAMBA" class="w-16 h-16 object-contain" />
+    </div>
+
+    <!-- TOPBAR DE CONTROL MULTICRITERIO (Historia 4, RNF #3 < 3s, Historia 6 PDF) -->
+    <header id="topbar-controls" class="sticky top-0 z-40 isolate backdrop-blur-xl bg-[#070A0F]/95 border-b border-slate-800/80 px-4 lg:px-7 py-3 shadow-lg">
+      <div class="flex flex-col gap-2.5">
+
+        <!-- Fila Superior: Identidad Visual Limpia + Acciones Rápidas (RNF#3 y Exportar PDF) -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- Logos separados en tarjetas cuadradas redondeadas (sin superposición ni recorte) -->
+            <div class="hidden sm:flex items-center gap-2 shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-white p-1 ring-1 ring-cadm-red/60 shadow-md flex items-center justify-center shrink-0">
+                <img src="1001003838.png" onerror="this.onerror=null; this.src=CADM_SVG_DATA_URI;" alt="CADM" class="w-full h-full object-contain" />
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-white p-1 ring-1 ring-febamba-blue/60 shadow-md flex items-center justify-center shrink-0">
+                <img src="1001003839.jpg" onerror="this.onerror=null; this.src=FEBAMBA_SVG_DATA_URI;" alt="FEBAMBA" class="w-full h-full object-contain" />
+              </div>
+            </div>
+
+            <div class="min-w-0">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h2 class="text-base sm:text-lg font-black text-white tracking-tight leading-none">
+                  C.A.D.M. Analytics Pro
+                </h2>
+                <span class="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-md bg-cadm-red/20 text-red-300 border border-cadm-red/40 whitespace-nowrap">
+                  Superior 2026
+                </span>
+                <span class="hidden md:inline-flex text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-md bg-febamba-blue/25 text-sky-300 border border-febamba-blue/40 whitespace-nowrap">
+                  CABB · FEBAMBA
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1 truncate">
+                Mayores Masculino · 5 Planillas Oficiales (4G-1P) · Clasificación FEBAMBA (19 PJ) · Temporada Anual (37 PJ)
+              </p>
+            </div>
+          </div>
+
+          <!-- Acciones Globales Derecha: Exportar Excel (.XLSX) + Exportar PDF (Banco) -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="descargarDatasetCSV('processed')" class="flex items-center gap-1.5 bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-emerald-500/40 shadow-sm transition-all active:scale-95" title="Descargar Libro Excel (.XLSX) con 4 hojas formateadas, colores, semáforo TS% y columnas ajustadas">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+              <span>Exportar Excel (.XLSX)</span>
+            </button>
+
+            <button onclick="exportarPDFBanco()" class="flex items-center gap-1.5 bg-gradient-to-r from-cadm-red to-red-700 hover:from-red-600 hover:to-red-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-lg shadow-cadm-red/25 border border-red-400/30 transition-all active:scale-95">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>Exportar PDF (Banco)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Fila Inferior: Barra de Filtros Tácticos Alineada -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/75">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="hidden md:inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-slate-400 mr-1">
+              <i data-lucide="sliders-horizontal" class="w-3 h-3 text-cadm-red"></i>
+              Filtros:
+            </span>
+
+            <!-- Selector de Partido / Rival Real (Historia 4) -->
+            <div class="relative flex items-center">
+              <i data-lucide="calendar-search" class="w-3.5 h-3.5 text-cadm-red absolute left-2.5 pointer-events-none"></i>
+              <select id="match-filter" onchange="handleFilterChange()" class="bg-[#121722] hover:bg-[#171E2C] text-white text-xs font-medium rounded-xl pl-8 pr-6 py-1.5 border border-slate-700/80 focus:border-cadm-red focus:outline-none cursor-pointer">
+                <option value="ALL">TODOS (5 Actas Oficiales CABB 2026 | Récord 4-1)</option>
+                <option value="P1">vs. Universidad de La Matanza (Local · G 96-91 OT)</option>
+                <option value="P2">vs. Deportivo Morón (Local · G 83-76)</option>
+                <option value="P3">vs. Argentino de Castelar (Local · P 63-68)</option>
+                <option value="P4">vs. Unitarios de Marcos Paz (Visitante · G 84-66)</option>
+                <option value="P5">vs. Ramos Mejía LTC (Visitante · G 59-49)</option>
+              </select>
+            </div>
+
+            <!-- Filtro Condición (Local / Visitante) -->
+            <select id="condicion-filter" onchange="handleFilterChange()" class="bg-[#121722] hover:bg-[#171E2C] text-slate-200 text-xs font-medium rounded-xl px-2.5 py-1.5 border border-slate-700/80 focus:border-cadm-red focus:outline-none cursor-pointer">
+              <option value="ALL">Condición: Todas</option>
+              <option value="Local">Local (3 PJ: 2G-1P)</option>
+              <option value="Visitante">Visitante (2 PJ: 2G-0P)</option>
+            </select>
+
+            <!-- Filtro Resultado (Victorias / Derrotas) -->
+            <select id="resultado-filter" onchange="handleFilterChange()" class="bg-[#121722] hover:bg-[#171E2C] text-slate-200 text-xs font-medium rounded-xl px-2.5 py-1.5 border border-slate-700/80 focus:border-cadm-red focus:outline-none cursor-pointer">
+              <option value="ALL">Resultado: Todos</option>
+              <option value="G">Victorias (4 PJ)</option>
+              <option value="P">Derrotas (1 PJ)</option>
+            </select>
+          </div>
+
+          <!-- Selector de Unidad (Quinteto Base / Rotación) -->
+          <div class="inline-flex rounded-xl bg-[#121722] p-0.5 border border-slate-800">
+            <button onclick="setRoleFilter('ALL')" id="role-ALL" class="role-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-cadm-red text-white transition-all">Plantel (15)</button>
+            <button onclick="setRoleFilter('Titular')" id="role-Titular" class="role-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Base (5)</button>
+            <button onclick="setRoleFilter('Suplente')" id="role-Suplente" class="role-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Rotación (10)</button>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         CONTENEDOR DE VISTAS DINÁMICAS DE LA APLICACIÓN
+         =================================================================== -->
+    <div class="p-4 lg:p-7 space-y-6 flex-1">
+
+      <!-- Banner Contextual del Filtro Activo + Escudos Oficiales -->
+      <div class="glass-panel cadm-gradient-border rounded-2xl p-4 sm:p-5 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-4 min-w-0">
+          <div class="flex items-center gap-2 bg-slate-900/90 p-2 rounded-2xl border border-slate-800 shrink-0">
+            <img src="1001003838.png" onerror="this.onerror=null; this.src=CADM_SVG_DATA_URI;" alt="Escudo C.A.D.M." class="w-12 h-12 object-contain bg-white rounded-xl p-1 shrink-0" />
+            <div class="text-center px-1">
+              <span class="text-[9px] font-mono uppercase tracking-widest text-slate-400 block">CABB 2026</span>
+              <span class="text-xs font-black text-cadm-red">SUPERIOR</span>
+            </div>
+            <img src="1001003839.jpg" onerror="this.onerror=null; this.src=FEBAMBA_SVG_DATA_URI;" alt="Logo FEBAMBA" class="w-12 h-12 object-contain bg-white rounded-xl p-1 shrink-0" />
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="context-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cadm-red/20 text-red-300 border border-cadm-red/40">Planillas Oficiales CABB: 5 Partidos</span>
+              <span id="context-result" class="text-xs font-mono text-emerald-400 font-semibold">Récord Actas: 4G - 1P (80.0%) · 385 PF / 350 PC (+35)</span>
+            </div>
+            <h3 id="context-title" class="text-base sm:text-lg font-black text-white mt-1 leading-snug">Club Atlético Defensores de Moreno — MM Superior 2026 (CABB / FEBAMBA)</h3>
+            <p id="context-note" class="text-xs text-slate-400 mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Resumen rápido Colectivo C.A.D.M. -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full xl:w-auto bg-slate-950/70 p-2.5 rounded-xl border border-slate-800/80 shrink-0">
+          <div class="px-3 py-1 text-center sm:border-r border-slate-800">
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 block">PTS Selección</span>
+            <span id="banner-pts" class="text-base sm:text-lg font-black text-white font-mono">385</span>
+          </div>
+          <div class="px-3 py-1 text-center sm:border-r border-slate-800">
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 block">TS% Colectivo</span>
+            <span id="banner-ts" class="text-base sm:text-lg font-black text-emerald-400 font-mono">48.1%</span>
+          </div>
+          <div class="px-3 py-1 text-center sm:border-r border-slate-800">
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Rebotes</span>
+            <span id="banner-reb" class="text-sm sm:text-base font-black text-sky-400 font-mono">187 (43 OF)</span>
+          </div>
+          <div class="px-3 py-1 text-center">
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Recuperos</span>
+            <span id="banner-rec" class="text-sm sm:text-base font-black text-amber-400 font-mono">63 REC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           MÓDULO 1: DASHBOARD TÁCTICO DT (DATOS OFICIALES CABB - H2, H3, H4, H6)
+           ================================================================= -->
+      <section id="view-dashboard" class="view-animate space-y-6">
+
+        <!-- Fila de 4 KPIs Tácticos -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- KPI 1: True Shooting % Promedio -->
+          <div class="glass-panel glass-panel-hover rounded-2xl p-5 border-l-4 border-l-emerald-500">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">True Shooting % Colectivo</span>
+              <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+                <i data-lucide="target" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span id="kpi-ts" class="text-3xl font-black text-white font-mono">48.1%</span>
+              <span id="kpi-ts-tag" class="text-xs font-semibold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Estándar CABB</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2 font-mono">
+              PTS / (2 * (FGA + 0.44 * FTA)) · FGA = T2I + T3I
+            </p>
+          </div>
+
+          <!-- KPI 2: Líder en Eficiencia Real de Tiro -->
+          <div class="glass-panel glass-panel-hover rounded-2xl p-5 border-l-4 border-l-cadm-red">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Líder Eficiencia TS%</span>
+              <span class="p-2 rounded-lg bg-cadm-red/15 text-red-400">
+                <i data-lucide="award" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between gap-2 flex-wrap">
+              <div class="min-w-0">
+                <span id="kpi-top-ts-name" class="text-lg font-extrabold text-white block leading-tight truncate">#15 C. Zapata</span>
+                <span id="kpi-top-ts-role" class="text-xs text-slate-400 block truncate">14 PTS (6/8 T2 · 75%)</span>
+              </div>
+              <span id="kpi-top-ts-val" class="text-2xl font-black text-emerald-400 font-mono shrink-0">65.1%</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2">
+              Seguido por #8 S. Espósito (62.8%) y #9 D. Vallejo (61.0%)
+            </p>
+          </div>
+
+          <!-- KPI 3: Gestión de Minutos y Rotación -->
+          <div class="glass-panel glass-panel-hover rounded-2xl p-5 border-l-4 border-l-sky-500">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Carga & Minutos</span>
+              <span class="p-2 rounded-lg bg-sky-500/15 text-sky-400">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between gap-2 flex-wrap">
+              <div class="min-w-0">
+                <span id="kpi-top-min-name" class="text-lg font-extrabold text-white block leading-tight truncate">#21 T. Fente</span>
+                <span id="kpi-top-min-avg" class="text-xs text-sky-300 font-mono block truncate">27.4 MIN/PJ (+40 +/-)</span>
+              </div>
+              <span id="kpi-total-min" class="text-2xl font-black text-white font-mono shrink-0">137.2m</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2">
+              Reparto: <strong id="kpi-split-min" class="text-slate-200">62.9% Base / 37.1% Rotación</strong>
+            </p>
+          </div>
+
+          <!-- KPI 4: Impacto Ofensivo cada 40 Minutos -->
+          <div class="glass-panel glass-panel-hover rounded-2xl p-5 border-l-4 border-l-amber-500">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Impacto / 40 Min</span>
+              <span class="p-2 rounded-lg bg-amber-500/15 text-amber-400">
+                <i data-lucide="activity" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between gap-2 flex-wrap">
+              <div>
+                <span class="text-xs text-slate-400 block">Base vs. Rotación (VAL/40m)</span>
+                <span id="kpi-impact-compare" class="text-lg font-extrabold text-white font-mono">15.1 vs 12.6</span>
+              </div>
+              <span id="kpi-impact-badge" class="text-[11px] font-bold px-2 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap shrink-0">Espósito 36.1 / Vallejo 24.0</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2">
+              Espósito (#8), Vallejo (#9) y Fente (#21) lideran VAL/40m
+            </p>
+          </div>
+        </div>
+
+        <!-- Fila 1 de Gráficos Principales: True Shooting % + Minutos Jugados -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="glass-panel rounded-2xl p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <h4 class="text-sm font-bold text-white uppercase tracking-wide">Eficiencia Real de Tiro — True Shooting % CABB</h4>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">Calculado sobre T2, T3 y TL reales · Expresado con 1 decimal</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-[10px] font-mono">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">≥58% Élite</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">50-57.9% OK</span>
+                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">&lt;50% Bajo</span>
+              </div>
+            </div>
+            <div class="h-64 w-full">
+              <canvas id="chartTS"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-cadm-red"></span>
+                  <h4 class="text-sm font-bold text-white uppercase tracking-wide">Gestión de Minutos Jugados en Actas CABB</h4>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">Fente (137.2m), Bertoglio (134.1m), Paz Rojas (132.7m), Chaves (120.2m) y Duarte (119.3m)</p>
+              </div>
+              <div class="flex items-center gap-2 text-[10px] font-mono">
+                <span class="flex items-center gap-1 text-red-400"><span class="w-2.5 h-2.5 rounded-sm bg-cadm-red inline-block"></span> Base (5)</span>
+                <span class="flex items-center gap-1 text-sky-400"><span class="w-2.5 h-2.5 rounded-sm bg-febamba-blue inline-block"></span> Rotación</span>
+              </div>
+            </div>
+            <div class="h-64 w-full">
+              <canvas id="chartMinutes"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fila 2 de Gráficos: Mapa de Cuadrantes (FGA/PJ vs TS%) + Resultados en los 5 Partidos -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
+          <div class="glass-panel rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                  <h4 class="text-sm font-bold text-white uppercase tracking-wide">Mapa de Cuadrantes: Volumen (FGA/PJ) vs. True Shooting %</h4>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">Destaca la altísima eficiencia de Vallejo, Espósito, Fente y Zapata</p>
+              </div>
+            </div>
+            <div class="h-60 w-full">
+              <canvas id="chartScatter"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <h4 class="text-sm font-bold text-white uppercase tracking-wide">Resultados Reales CABB — Puntos C.A.D.M. vs. Rival y TS%</h4>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">UNLaM (96-91 OT), Morón (83-76), Castelar (63-68), Unitarios (84-66) y Ramos (59-49)</p>
+              </div>
+            </div>
+            <div class="h-60 w-full">
+              <canvas id="chartTrend"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLA DINÁMICA OFICIAL DE DEFENSORES DE MORENO (CABB SUPERIOR 2026) -->
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <div class="p-5 border-b border-slate-800/80 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h4 class="text-base font-extrabold text-white">Planilla Oficial Consolidada — Defensores de Moreno (Superior 2026 CABB)</h4>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300" id="table-count-badge">15 Jugadores</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-cadm-red/15 text-red-300 border border-cadm-red/30 no-print">💡 Clic en cualquier jugador para ver su Ficha partido a partido</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Incluye <strong class="text-white">TC 2P, TC 3P, TL, Rebotes (DEF+OF), AST, REC, PER, VAL, +/-</strong> y <strong class="text-emerald-400">True Shooting % a 1 decimal</strong>.
+              </p>
+            </div>
+
+            <!-- Filtros Rápidos de Tabla: Posición + Buscador -->
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <select id="pos-filter" onchange="handleFilterChange()" class="bg-slate-950 border border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs text-slate-200 focus:border-cadm-red focus:outline-none">
+                <option value="ALL">Posición: Todas</option>
+                <option value="PG">Base (PG)</option>
+                <option value="SG">Escolta (SG)</option>
+                <option value="SF">Alero (SF)</option>
+                <option value="PF">Ala-Pívot (PF)</option>
+                <option value="C">Pívot (C)</option>
+              </select>
+
+              <div class="relative">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="player-search" type="text" oninput="handleFilterChange()" placeholder="Buscar apellido o dorsal..." class="bg-slate-950 border border-slate-700/80 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-cadm-red focus:outline-none w-52" />
+              </div>
+
+              <button onclick="resetFilters()" class="text-xs text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 px-3 py-1.5 rounded-xl border border-slate-700 transition-colors">
+                Limpiar
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse sticky-header-table">
+              <thead>
+                <tr class="bg-slate-900/95 border-b border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-400 select-none">
+                  <th onclick="sortTable('dorsal')" class="py-3 px-2.5 cursor-pointer hover:text-white text-center"># Acta</th>
+                  <th onclick="sortTable('nombre')" class="py-3 px-3 cursor-pointer hover:text-white">Jugador (C.A.D.M.)</th>
+                  <th class="py-3 px-2 text-center">Rol</th>
+                  <th onclick="sortTable('pj')" class="py-3 px-2 cursor-pointer hover:text-white text-center">PJ</th>
+                  <th onclick="sortTable('min')" class="py-3 px-2.5 cursor-pointer hover:text-white text-right">MIN</th>
+                  <th onclick="sortTable('minPj')" class="py-3 px-2.5 cursor-pointer hover:text-white text-right">MIN/P</th>
+                  <th onclick="sortTable('pts')" class="py-3 px-2.5 cursor-pointer hover:text-white text-right">PTS ↕</th>
+                  <th onclick="sortTable('t2m')" class="py-3 px-2.5 cursor-pointer hover:text-white text-right">TC 2P</th>
+                  <th onclick="sortTable('t3m')" class="py-3 px-2.5 cursor-pointer hover:text-white text-right">TC 3P</th>
+                  <th onclick="sortTable('ftm')" class="py-3 px-2.5 cursor-pointer hover:text-white text-right">TL</th>
+                  <th onclick="sortTable('ts')" class="ts-col-header py-3 px-3 cursor-pointer hover:text-emerald-400 text-right bg-emerald-950/20 border-x border-slate-800/80 text-emerald-300">TS% ↕</th>
+                  <th onclick="sortTable('reb')" class="py-3 px-2.5 cursor-pointer hover:text-white text-right">REB (D+O)</th>
+                  <th onclick="sortTable('ast')" class="py-3 px-2 cursor-pointer hover:text-white text-right">AST</th>
+                  <th onclick="sortTable('rec')" class="py-3 px-2 cursor-pointer hover:text-emerald-300 text-right">REC</th>
+                  <th onclick="sortTable('per')" class="py-3 px-2 cursor-pointer hover:text-rose-300 text-right">PER</th>
+                  <th onclick="sortTable('val')" class="py-3 px-2.5 cursor-pointer hover:text-amber-300 text-right">VAL</th>
+                  <th onclick="sortTable('val40')" class="py-3 px-2.5 cursor-pointer hover:text-sky-300 text-right">VAL/40m</th>
+                  <th onclick="sortTable('masMenos')" class="py-3 px-2.5 cursor-pointer hover:text-white text-center">+/-</th>
+                </tr>
+              </thead>
+              <tbody id="players-tbody" class="divide-y divide-slate-800/60 text-xs"></tbody>
+              <tfoot id="players-tfoot" class="bg-slate-900/90 border-t-2 border-slate-700 font-mono text-xs font-bold text-white"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- NUEVO PANEL: PLANILLA OFICIAL DEL RIVAL ENFRENTADO (CABB 2026) -->
+        <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800 no-print">
+          <div class="p-4 bg-slate-900/80 border-b border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 text-[10px] font-mono uppercase">Scouting de Rivales CABB 2026</span>
+                <h4 id="rival-panel-title" class="text-sm font-extrabold text-white">Planilla Oficial del Rival: UNIVERSIDAD DE LA MATANZA</h4>
+              </div>
+              <p id="rival-panel-summary" class="text-[11px] font-mono text-slate-300 mt-1"></p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs text-slate-400">Inspeccionar Acta Rival:</span>
+              <select id="rival-match-selector" onchange="handleRivalSelectorChange(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none">
+                <option value="P1">P1 · Universidad de La Matanza (91 pts)</option>
+                <option value="P2">P2 · Deportivo Morón (76 pts)</option>
+                <option value="P3">P3 · Argentino de Castelar (68 pts)</option>
+                <option value="P4">P4 · Unitarios de Marcos Paz (66 pts)</option>
+                <option value="P5">P5 · Ramos Mejía LTC (49 pts)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto max-h-80">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-950 sticky top-0 border-b border-slate-800 text-[10px] font-bold uppercase text-slate-400">
+                <tr>
+                  <th class="py-2 px-3 text-center">#</th>
+                  <th class="py-2 px-3">Jugador Rival</th>
+                  <th class="py-2 px-3 text-right">MIN</th>
+                  <th class="py-2 px-3 text-right">PTS</th>
+                  <th class="py-2 px-3 text-right">TC 2P</th>
+                  <th class="py-2 px-3 text-right">TC 3P</th>
+                  <th class="py-2 px-3 text-right">TL</th>
+                  <th class="py-2 px-3 text-right">TS%</th>
+                  <th class="py-2 px-3 text-right">REB (D+O)</th>
+                  <th class="py-2 px-3 text-right">AST</th>
+                  <th class="py-2 px-3 text-right">REC / PER</th>
+                  <th class="py-2 px-3 text-right">VAL</th>
+                  <th class="py-2 px-3 text-center">+/-</th>
+                </tr>
+              </thead>
+              <tbody id="rival-players-tbody" class="divide-y divide-slate-800/50"></tbody>
+              <tfoot id="rival-players-tfoot" class="bg-slate-900 font-mono text-xs font-bold text-slate-200 border-t border-slate-700"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MÓDULO 2 (NUEVO): CLASIFICACIÓN FEBAMBA SUPERIOR 2026 & TEMPORADA (37 PJ)
+           ================================================================= -->
+      <section id="view-torneo" class="hidden view-animate space-y-6">
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-yellow-400">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">Confederación Argentina de Básquetbol · FEBAMBA 2026</span>
+              <h3 class="text-lg font-black text-white mt-1">Tabla de Clasificación Oficial — Superior 2026 & Estadísticas Anuales del Plantel (37 PJ)</h3>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Posiciones oficiales de la zona Superior 2026 (Defensores de Moreno 6° con 19 PJ · 8G-11P · 27 PTS · Cociente 0,421) y rendimiento acumulado anual de los 14 jugadores en CABB.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-950/90 px-4 py-2.5 rounded-xl border border-slate-800 text-xs font-mono shrink-0">
+              <div>
+                <span class="text-slate-400 block text-[10px]">POSICIÓN ACTUAL C.A.D.M.</span>
+                <span class="text-white font-black text-sm">6° PUESTO · 27 PTS (8G - 11P)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla de Posiciones Oficial FEBAMBA Superior 2026 -->
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <div class="p-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-extrabold text-white uppercase">Clasificación Oficial — SUPERIOR 2026 — FEBAMBA (11 Equipos)</h4>
+              <p class="text-xs text-slate-400">Incluye acceso directo a las actas oficiales de las victorias ante <strong class="text-emerald-400">Universidad de La Matanza (3°)</strong> y <strong class="text-emerald-400">Ramos Mejía LTC (9°)</strong></p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm sticky-header-table">
+              <thead class="bg-slate-900/95 border-b border-slate-800 text-[10px] font-bold uppercase text-slate-400">
+                <tr>
+                  <th class="py-3 px-3 text-center">Pos.</th>
+                  <th class="py-3 px-4">Equipo (Torneo Superior 2026)</th>
+                  <th class="py-3 px-3 text-center">PJ</th>
+                  <th class="py-3 px-3 text-center">PG</th>
+                  <th class="py-3 px-3 text-center">PP</th>
+                  <th class="py-3 px-3 text-center">Puntos</th>
+                  <th class="py-3 px-3 text-right">Cociente Victorias</th>
+                  <th class="py-3 px-3 text-right">Cruce vs C.A.D.M.</th>
+                </tr>
+              </thead>
+              <tbody id="standings-tbody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Gráfico Comparativo Anual (37 PJ) vs 5 Planillas + Tabla Oficial de Jugadores CABB 2026 -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-5 glass-panel rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <h4 class="text-sm font-bold text-white uppercase tracking-wide">Promedio PTS/P Anual (37 PJ) vs. Muestra 5 Actas</h4>
+              <p class="text-xs text-slate-400 mt-0.5">Evidencia el salto ofensivo reciente de Fente (8.5 → 15.0), Vallejo (10.9 → 19.5), Espósito (13.1 → 17.5) y Duarte (9.1 → 12.6)</p>
+            </div>
+            <div class="h-72 w-full mt-4">
+              <canvas id="chartSeasonComparison"></canvas>
+            </div>
+          </div>
+
+          <div class="xl:col-span-7 glass-panel rounded-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-800">
+              <h4 class="text-sm font-extrabold text-white uppercase">Jugadores — DEFENSORES DE MORENO — Mayores Masculino Superior 2026 (Acumulado Anual CABB)</h4>
+              <p class="text-xs text-slate-400">Estadísticas oficiales de temporada completa cruzadas con las 5 planillas detalladas</p>
+            </div>
+            <div class="overflow-x-auto max-h-80">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-900 sticky top-0 border-b border-slate-800 text-[10px] font-bold uppercase text-slate-400">
+                  <tr>
+                    <th class="py-2.5 px-3">#</th>
+                    <th class="py-2.5 px-4">Apellidos y Nombre</th>
+                    <th class="py-2.5 px-3 text-center">PJ Anual</th>
+                    <th class="py-2.5 px-3 text-right">MIN/Partido</th>
+                    <th class="py-2.5 px-3 text-right">PTS/Partido</th>
+                    <th class="py-2.5 px-3 text-right">PTS Tot. Est.</th>
+                    <th class="py-2.5 px-3 text-right text-amber-300">PTS/P (5 Actas)</th>
+                    <th class="py-2.5 px-3 text-right">Tendencia</th>
+                    <th class="py-2.5 px-3 text-right text-emerald-300">TS% (5 Actas)</th>
+                  </tr>
+                </thead>
+                <tbody id="season-roster-tbody" class="divide-y divide-slate-800/60"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MÓDULO 3: PIZARRA TÁCTICA & SIMULADOR DE QUINTETOS EN CANCHA
+           ================================================================= -->
+      <section id="view-cancha" class="hidden view-animate space-y-6">
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-cadm-red">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-cadm-red/20 text-red-300 border border-cadm-red/30">Módulo Táctico de Aplicación · 5 en Cancha</span>
+              <h3 class="text-lg font-black text-white mt-1">Simulador de Quintetos Reales C.A.D.M. & Pizarra Interactiva</h3>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Combiná a los jugadores reales del plantel Superior 2026, medí su True Shooting % colectivo y diagramá sistemas ofensivos.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="applyLineupPreset('titular')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cadm-red/20 hover:bg-cadm-red text-red-200 hover:text-white border border-cadm-red/40 transition-all">Quinteto Base (Mayor MIN)</button>
+              <button onclick="applyLineupPreset('clutch')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-500/40 transition-all">Quinteto Goleador Clutch</button>
+              <button onclick="applyLineupPreset('unlam')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-febamba-blue/25 hover:bg-febamba-blue text-sky-200 hover:text-white border border-febamba-blue/40 transition-all">Quinteto OT vs UNLaM</button>
+              <button onclick="applyLineupPreset('impacto')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-600 text-amber-200 hover:text-white border border-amber-500/40 transition-all">Quinteto Élite TS% (con Zapata)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-5 space-y-4">
+            <div class="glass-panel rounded-2xl p-5 space-y-3">
+              <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <i data-lucide="users" class="w-4 h-4 text-cadm-red"></i>
+                Selección de los 5 en Cancha (Plantel Real 2026)
+              </h4>
+
+              <div class="space-y-2.5 text-xs">
+                <div>
+                  <label class="text-slate-400 font-mono text-[11px] block mb-1">1 · Base (PG)</label>
+                  <select id="lineup-select-PG" onchange="handleLineupChange('PG')" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-cadm-red focus:outline-none"></select>
+                </div>
+                <div>
+                  <label class="text-slate-400 font-mono text-[11px] block mb-1">2 · Escolta (SG)</label>
+                  <select id="lineup-select-SG" onchange="handleLineupChange('SG')" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-cadm-red focus:outline-none"></select>
+                </div>
+                <div>
+                  <label class="text-slate-400 font-mono text-[11px] block mb-1">3 · Alero (SF)</label>
+                  <select id="lineup-select-SF" onchange="handleLineupChange('SF')" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-cadm-red focus:outline-none"></select>
+                </div>
+                <div>
+                  <label class="text-slate-400 font-mono text-[11px] block mb-1">4 · Ala-Pívot (PF)</label>
+                  <select id="lineup-select-PF" onchange="handleLineupChange('PF')" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-cadm-red focus:outline-none"></select>
+                </div>
+                <div>
+                  <label class="text-slate-400 font-mono text-[11px] block mb-1">5 · Pívot / Interno (C)</label>
+                  <select id="lineup-select-C" onchange="handleLineupChange('C')" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:border-cadm-red focus:outline-none"></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5 space-y-3 border border-emerald-500/30">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-white uppercase tracking-wider">Telemetría Real del Quinteto</h4>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Actas CABB</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+                  <span class="text-[10px] text-slate-400 uppercase block">TS% Promedio</span>
+                  <span id="lineup-kpi-ts" class="text-lg font-black text-emerald-400 font-mono">54.2%</span>
+                </div>
+                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+                  <span class="text-[10px] text-slate-400 uppercase block">Proyección / 40m</span>
+                  <span id="lineup-kpi-pts40" class="text-lg font-black text-white font-mono">78.4 PTS</span>
+                </div>
+                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+                  <span class="text-[10px] text-slate-400 uppercase block">VAL Prom/40m</span>
+                  <span id="lineup-kpi-val40" class="text-lg font-black text-amber-400 font-mono">19.4</span>
+                </div>
+                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+                  <span class="text-[10px] text-slate-400 uppercase block">Rebote / 40m</span>
+                  <span id="lineup-kpi-reb40" class="text-sm font-bold text-sky-300 font-mono">36.8 REB</span>
+                </div>
+                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+                  <span class="text-[10px] text-slate-400 uppercase block">Suma +/- Actas</span>
+                  <span id="lineup-kpi-ast40" class="text-sm font-bold text-emerald-300 font-mono">+158 +/-</span>
+                </div>
+                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+                  <span class="text-[10px] text-slate-400 uppercase block">Perfil</span>
+                  <span id="lineup-kpi-load" class="text-xs font-bold text-rose-300 font-mono">Equilibrado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xl:col-span-7 glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="setCourtDrawTool('move')" id="tool-btn-move" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cadm-red text-white border border-red-400/40 shadow flex items-center gap-1.5">
+                  <i data-lucide="move" class="w-3.5 h-3.5"></i><span>Mover Fichas</span>
+                </button>
+                <button onclick="setCourtDrawTool('pass')" id="tool-btn-pass" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Pase</span>
+                </button>
+                <button onclick="setCourtDrawTool('cut')" id="tool-btn-cut" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Corte</span>
+                </button>
+                <button onclick="setCourtDrawTool('dribble')" id="tool-btn-dribble" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-cadm-red"></span><span>Dribbling</span>
+                </button>
+                <button onclick="setCourtDrawTool('screen')" id="tool-btn-screen" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-800 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-sky-400"></span><span>Cortina</span>
+                </button>
+              </div>
+              <button onclick="clearCourtCanvas()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+                Limpiar Pizarra
+              </button>
+            </div>
+
+            <div id="court-interactive-area" class="court-surface relative isolate z-10 w-full h-[390px] sm:h-[430px] rounded-2xl border-2 border-slate-700 overflow-hidden shadow-inner" style="position: relative; isolation: isolate; overflow: hidden;">
+              <svg viewBox="0 0 500 420" class="w-full h-full absolute inset-0 z-0 pointer-events-none opacity-65" preserveAspectRatio="none">
+                <rect x="10" y="10" width="480" height="400" fill="none" stroke="#94A3B8" stroke-width="3"/>
+                <rect x="170" y="10" width="160" height="190" fill="rgba(217, 30, 42, 0.14)" stroke="#E2E8F0" stroke-width="2.5"/>
+                <circle cx="250" cy="200" r="60" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="6,6"/>
+                <path d="M 45 10 L 45 115 A 215 215 0 0 0 455 115 L 455 10" fill="none" stroke="#38BDF8" stroke-width="3"/>
+                <line x1="220" y1="35" x2="280" y2="35" stroke="#FFFFFF" stroke-width="4"/>
+                <circle cx="250" cy="48" r="11" fill="none" stroke="#D91E2A" stroke-width="3.5"/>
+                <path d="M 210 48 A 40 40 0 0 0 290 48" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+                <path d="M 190 410 A 60 60 0 0 1 310 410" fill="none" stroke="#94A3B8" stroke-width="2"/>
+              </svg>
+              <canvas id="court-draw-canvas" class="w-full h-full absolute inset-0 z-10"></canvas>
+              <div id="court-tokens-layer" class="w-full h-full absolute inset-0 z-20"></div>
+            </div>
+
+            <div class="flex flex-col gap-2.5 bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 text-xs">
+              <div id="court-play-description" class="text-slate-300 leading-relaxed">
+                <strong class="text-white">Modo Pizarra Libre:</strong> Arrastrá las fichas de los jugadores reales o cargá una jugada del C.A.D.M.
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mr-1">Sistemas C.A.D.M.:</span>
+                <button onclick="loadTacticalPlay('pnr_central')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-[11px] transition-colors">1. PnR Bertoglio-Paz Rojas</button>
+                <button onclick="loadTacticalPlay('floppy_esposito')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-[11px] transition-colors">2. Floppy Espósito/Vallejo</button>
+                <button onclick="loadTacticalPlay('ataque_duarte_pintura')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-[11px] transition-colors">3. Rompimiento Duarte-Zapata</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MÓDULO 4: COMPARADOR HEAD-TO-HEAD (CARA A CARA) DE JUGADORES REALES
+           ================================================================= -->
+      <section id="view-comparador" class="hidden view-animate space-y-6">
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-purple-500">
+          <span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Módulo de Scouting Comparativo Real</span>
+          <h3 class="text-lg font-black text-white mt-1">Comparador Cara a Cara (Head-to-Head) — Plantel Superior 2026</h3>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Contrastá el rendimiento en las 5 planillas CABB y en el acumulado anual (37 PJ) entre dos jugadores de Defensores de Moreno.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-panel rounded-2xl p-5 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-xl bg-cadm-red/10 border border-cadm-red/30">
+                <label class="text-[10px] font-mono uppercase text-red-300 block mb-1">Jugador A (Rojo C.A.D.M.)</label>
+                <select id="comp-select-a" onchange="renderComparatorView()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"></select>
+                <p id="comp-card-a-title" class="text-sm font-black text-white mt-2">#21 / 5 FENTE, TOMAS</p>
+                <p id="comp-card-a-sub" class="text-[11px] text-slate-400"></p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-febamba-blue/15 border border-sky-500/30">
+                <label class="text-[10px] font-mono uppercase text-sky-300 block mb-1">Jugador B (Azul FEBAMBA)</label>
+                <select id="comp-select-b" onchange="renderComparatorView()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"></select>
+                <p id="comp-card-b-title" class="text-sm font-black text-white mt-2">#8 ESPOSITO, SANTIAGO</p>
+                <p id="comp-card-b-sub" class="text-[11px] text-slate-400"></p>
+              </div>
+            </div>
+
+            <div id="comp-bars-container" class="space-y-3.5 pt-2"></div>
+
+            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300">
+              <span class="text-[10px] font-mono uppercase text-amber-400 block mb-1">Veredicto Automático de Scouting CABB</span>
+              <p id="comp-verdict-text"></p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 glass-panel rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <h4 class="text-sm font-bold text-white uppercase tracking-wider">Radar Pentagonal Superpuesto</h4>
+              <p class="text-xs text-slate-400 mt-0.5">Comparación normalizada (0 a 100) en TS%, PTS/40m, REB/40m, VAL/40m y Promedio Anual</p>
+            </div>
+            <div class="h-80 w-full my-auto">
+              <canvas id="chartCompRadar"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MÓDULO 5: IMPACTO POR 40 MINUTOS & SIMULADOR DE ROTACIÓN
+           ================================================================= -->
+      <section id="view-rotacion" class="hidden view-animate space-y-6">
+        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-amber-500">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Productividad Estandarizada · Datos Oficiales CABB 2026</span>
+              <h3 class="text-lg font-black text-white mt-1">Análisis de "Impacto por 40 Minutos": Quinteto Base vs. Rotación</h3>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Normalización cada 40 minutos en cancha sobre las 5 actas oficiales CABB. Destaca el impacto explosivo de <strong>Santiago Espósito (36.1 VAL/40m)</strong>, <strong>Diego Vallejo (24.0 VAL/40m)</strong>, <strong>Tomás Fente (23.0 VAL/40m)</strong> y <strong>Carlos Zapata (15.8 VAL/40m)</strong>.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-950/80 px-4 py-2.5 rounded-xl border border-slate-800 text-xs font-mono">
+              <div>
+                <span class="text-slate-400 block text-[10px]">FÓRMULA DE NORMALIZACIÓN</span>
+                <span class="text-amber-300 font-bold">Métrica_40m = (Métrica / MIN_Jugados) × 40</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="glass-panel rounded-2xl p-5 border-t-4 border-t-cadm-red">
+            <div class="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-cadm-red/20 border border-cadm-red/40 flex items-center justify-center text-red-400 font-black shrink-0">1°</div>
+                <div class="min-w-0">
+                  <h4 class="text-base font-extrabold text-white">Quinteto Base / Mayor Carga (5 Jugadores)</h4>
+                  <p class="text-xs text-slate-400 leading-relaxed">Fente (#21), Bertoglio (#7), Paz Rojas (#11), Chaves (#9), Duarte (#4)</p>
+                </div>
+              </div>
+              <span id="rot-tit-min-share" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-cadm-red/20 text-red-300 shrink-0 whitespace-nowrap">62.9% de los MIN</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-[10px] text-slate-400 uppercase block">PTS / 40 min</span>
+                <span id="rot-tit-pts40" class="text-xl font-black text-white font-mono mt-1 block">15.5</span>
+              </div>
+              <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-[10px] text-slate-400 uppercase block">REB / 40 min</span>
+                <span id="rot-tit-reb40" class="text-xl font-black text-white font-mono mt-1 block">7.5</span>
+              </div>
+              <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-[10px] text-slate-400 uppercase block">REC / 40 min</span>
+                <span id="rot-tit-ast40" class="text-xl font-black text-white font-mono mt-1 block">2.6</span>
+              </div>
+              <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-[10px] text-slate-400 uppercase block">VAL / 40 min</span>
+                <span id="rot-tit-val40" class="text-xl font-black text-emerald-400 font-mono mt-1 block">15.1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 border-t-4 border-t-febamba-blue">
+            <div class="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-febamba-blue/20 border border-febamba-blue/40 flex items-center justify-center text-sky-400 font-black shrink-0">2°</div>
+                <div class="min-w-0">
+                  <h4 class="text-base font-extrabold text-white">Unidad de Rotación / Suplentes (10 Jugadores)</h4>
+                  <p class="text-xs text-slate-400 leading-relaxed">Espósito (#8), Vallejo (#9), Baigorria (#6), Zapata (#15), Sierra (#3), Pérez (#12), Martínez (#77), Leal (#14), Pelozo (#12), Rossi (#8)</p>
+                </div>
+              </div>
+              <span id="rot-sup-min-share" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-febamba-blue/20 text-sky-300 shrink-0 whitespace-nowrap">37.1% de los MIN</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-[10px] text-slate-400 uppercase block">PTS / 40 min</span>
+                <span id="rot-sup-pts40" class="text-xl font-black text-white font-mono mt-1 block">14.2</span>
+              </div>
+              <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-[10px] text-slate-400 uppercase block">REB / 40 min</span>
+                <span id="rot-sup-reb40" class="text-xl font-black text-sky-400 font-mono mt-1 block">7.1</span>
+              </div>
+              <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-[10px] text-slate-400 uppercase block">REC / 40 min</span>
+                <span id="rot-sup-ast40" class="text-xl font-black text-sky-400 font-mono mt-1 block">2.2</span>
+              </div>
+              <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-[10px] text-slate-400 uppercase block">VAL / 40 min</span>
+                <span id="rot-sup-val40" class="text-xl font-black text-amber-400 font-mono mt-1 block">12.6</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="glass-panel rounded-2xl p-5">
+            <h4 class="text-sm font-bold text-white uppercase tracking-wide mb-1">Producción Colectiva cada 40 Minutos (Quinteto Base vs. Rotación)</h4>
+            <p class="text-xs text-slate-400 mb-4">Comparación directa en Puntos, Rebotes, Recuperos y Valoración cada 40m</p>
+            <div class="h-64">
+              <canvas id="chartImpactUnits"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5">
+            <h4 class="text-sm font-bold text-white uppercase tracking-wide mb-1">Ranking Individual de Valoración y Puntos cada 40 Minutos (CABB)</h4>
+            <p class="text-xs text-slate-400 mb-4">Liderado por #8 S. Espósito (36.1 VAL/40m), #9 D. Vallejo (24.0) y #21 T. Fente (23.0)</p>
+            <div class="h-64">
+              <canvas id="chartImpactPlayers"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulador Interactivo de Redistribución de Minutos con Jugadores Reales -->
+        <div class="glass-panel rounded-2xl p-5 border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-slate-900 to-slate-900">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="sliders" class="w-5 h-5 text-amber-400"></i>
+                <h4 class="text-sm font-bold text-white uppercase tracking-wider">Simulador de Dosificación y Rotación (Espósito · Vallejo · Zapata)</h4>
+              </div>
+              <p class="text-xs text-slate-300">
+                Simulá ampliar los minutos de los 3 jugadores de rotación con mayor True Shooting % e Impacto/40m para reducir picos de sobrecarga (&gt;33 min en Chaves, Paz Rojas y Bertoglio):
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="font-bold text-white">#8 Espósito</span>
+                    <span id="lbl-slider-cabrera" class="font-mono text-amber-400">+5 min/PJ</span>
+                  </div>
+                  <input id="slider-cabrera" type="range" min="0" max="8" step="1" value="5" oninput="updateMinutesSimulator()" class="w-full" />
+                  <span class="text-[10px] text-slate-400 block mt-1">36.1 VAL/40m · 62.8% TS%</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="font-bold text-white">#9 Vallejo</span>
+                    <span id="lbl-slider-villalba" class="font-mono text-amber-400">+4 min/PJ</span>
+                  </div>
+                  <input id="slider-villalba" type="range" min="0" max="8" step="1" value="4" oninput="updateMinutesSimulator()" class="w-full" />
+                  <span class="text-[10px] text-slate-400 block mt-1">24.0 VAL/40m · 61.0% TS%</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="font-bold text-white">#15 Zapata</span>
+                    <span id="lbl-slider-ferreyra" class="font-mono text-amber-400">+4 min/PJ</span>
+                  </div>
+                  <input id="slider-ferreyra" type="range" min="0" max="8" step="1" value="4" oninput="updateMinutesSimulator()" class="w-full" />
+                  <span class="text-[10px] text-slate-400 block mt-1">15.8 VAL/40m · 65.1% TS%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-slate-950/90 p-4 rounded-xl border border-slate-800 space-y-2.5 text-xs">
+              <span class="text-[10px] font-mono uppercase text-emerald-400 block">Proyección Táctica en Cierre de Partido</span>
+              <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                <span class="text-slate-400">Impacto Neto en Valoración:</span>
+                <span id="sim-rot-val-gain" class="font-mono font-bold text-emerald-400">+14.8 VAL en 5 PJ</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                <span class="text-slate-400">Alivio de Fatiga 4°C / OT:</span>
+                <span id="sim-rot-fatigue" class="font-mono font-bold text-sky-400">-26% Fatiga Cierre</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-400">Carga Ajustada Base:</span>
+                <span id="sim-rot-new-load" class="font-mono text-slate-200">Chaves 27.0m · Paz Rojas 24.5m</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       MODAL DE FICHA INDIVIDUAL DE SCOUTING DEL JUGADOR (CABB 2026)
+       ===================================================================== -->
+  <div id="player-modal" onclick="if(event.target===this) closePlayerModal()" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
+    <div class="glass-panel rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-slate-700 shadow-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div class="flex items-center gap-3.5">
+          <div id="modal-p-dorsal" class="px-3 h-14 rounded-2xl bg-gradient-to-br from-cadm-red to-red-900 border border-red-400/40 flex items-center justify-center text-lg font-black font-mono text-white shadow-lg">#21</div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="modal-p-name" class="text-xl font-black text-white">FENTE, TOMAS</h3>
+              <span id="modal-p-fatigue"></span>
+            </div>
+            <p id="modal-p-meta" class="text-xs text-slate-400 mt-0.5"></p>
+          </div>
+        </div>
+        <button onclick="closePlayerModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+          <span class="text-[10px] text-slate-400 uppercase block">True Shooting %</span>
+          <div id="modal-p-ts" class="mt-1"></div>
+        </div>
+        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+          <span class="text-[10px] text-slate-400 uppercase block">Carga Minutos</span>
+          <span id="modal-p-minpj" class="text-lg font-black text-white font-mono mt-1 block"></span>
+        </div>
+        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+          <span class="text-[10px] text-slate-400 uppercase block">Puntos / 40m</span>
+          <span id="modal-p-pts40" class="text-lg font-black text-amber-300 font-mono mt-1 block"></span>
+        </div>
+        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+          <span class="text-[10px] text-slate-400 uppercase block">Valoración / 40m</span>
+          <span id="modal-p-val40" class="text-lg font-black text-sky-300 font-mono mt-1 block"></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Perfil Radar vs. Referencia Plantel C.A.D.M.</h4>
+          <div class="h-56">
+            <canvas id="chartPlayerRadar"></canvas>
+          </div>
+        </div>
+        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Puntos y Valoración por Acta Oficial CABB</h4>
+          <div class="h-56">
+            <canvas id="chartPlayerGames"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-cadm-red/10 border border-cadm-red/30 flex items-start gap-3">
+        <i data-lucide="sparkles" class="w-5 h-5 text-red-400 shrink-0 mt-0.5"></i>
+        <div class="text-xs">
+          <span class="font-bold text-white block">Resumen Estadístico Oficial CABB 2026:</span>
+          <p id="modal-p-advice" class="text-slate-300 mt-0.5"></p>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Actas Oficiales CABB del Jugador</h4>
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-900 text-slate-400 uppercase text-[10px]">
+              <tr>
+                <th class="py-2 px-2.5">Acta (#)</th>
+                <th class="py-2 px-2.5">Rival</th>
+                <th class="py-2 px-2.5 text-center">Resultado</th>
+                <th class="py-2 px-2.5 text-right">MIN</th>
+                <th class="py-2 px-2.5 text-right">PTS</th>
+                <th class="py-2 px-2.5 text-right">T2 · T3 · TL</th>
+                <th class="py-2 px-2.5 text-right">TS%</th>
+                <th class="py-2 px-2.5 text-right">REB (D+O)</th>
+                <th class="py-2 px-2.5 text-right">AST / REC</th>
+                <th class="py-2 px-2.5 text-right">VAL (40m)</th>
+                <th class="py-2 px-2.5 text-center">+/-</th>
+              </tr>
+            </thead>
+            <tbody id="modal-p-games-tbody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE COMMAND PALETTE (CTRL+K)
+       ===================================================================== -->
+  <div id="cmd-modal" onclick="if(event.target===this) toggleCommandPalette()" class="fixed inset-0 z-[60] hidden items-start justify-center bg-black/75 backdrop-blur-sm pt-20 p-4 no-print">
+    <div class="glass-panel rounded-2xl max-w-lg w-full border border-slate-700 shadow-2xl overflow-hidden">
+      <div class="p-3.5 border-b border-slate-800 flex items-center gap-2.5">
+        <i data-lucide="terminal" class="w-4 h-4 text-cadm-red"></i>
+        <input id="cmd-input" type="text" oninput="renderCommandResults(this.value)" placeholder="Buscar jugador (Fente, Paz Rojas, Espósito, Vallejo, Duarte...) o módulo..." class="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" />
+        <button onclick="toggleCommandPalette()" class="text-xs font-mono text-slate-400 px-2 py-0.5 rounded bg-slate-800">ESC</button>
+      </div>
+      <div id="cmd-results" class="p-2 max-h-80 overflow-y-auto space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- Barra de Navegación Inferior Móvil -->
+  <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-[#0B0F17]/95 backdrop-blur-lg border-t border-slate-800 grid grid-cols-5 no-print">
+    <button onclick="switchTab('dashboard')" id="mob-nav-dashboard" class="flex flex-col items-center justify-center py-2 text-[10px] text-cadm-red font-bold">
+      <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i><span>Actas</span>
+    </button>
+    <button onclick="switchTab('torneo')" id="mob-nav-torneo" class="flex flex-col items-center justify-center py-2 text-[10px] text-slate-400">
+      <i data-lucide="trophy" class="w-4 h-4 mb-0.5"></i><span>Tabla</span>
+    </button>
+    <button onclick="switchTab('cancha')" id="mob-nav-cancha" class="flex flex-col items-center justify-center py-2 text-[10px] text-slate-400">
+      <i data-lucide="compass" class="w-4 h-4 mb-0.5"></i><span>Cancha</span>
+    </button>
+    <button onclick="switchTab('comparador')" id="mob-nav-comparador" class="flex flex-col items-center justify-center py-2 text-[10px] text-slate-400">
+      <i data-lucide="git-compare" class="w-4 h-4 mb-0.5"></i><span>VS</span>
+    </button>
+    <button onclick="switchTab('rotacion')" id="mob-nav-rotacion" class="flex flex-col items-center justify-center py-2 text-[10px] text-slate-400">
+      <i data-lucide="flame" class="w-4 h-4 mb-0.5"></i><span>40m</span>
+    </button>
+  </nav>
+
+  <script src="app.js?v=3.7"></script>
+</body>
+</html>

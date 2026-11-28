@@ -1,0 +1,198 @@
+/* =====================================================================
+   C.A.D.M. ANALYTICS PRO v3.0 - ESTILOS DE APLICACIÓN DEPORTIVA
+   Club Atlético Defensores de Moreno | Torneo Superior FEBAMBA
+   ===================================================================== */
+
+body {
+  background-color: #070A0F;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(217, 30, 42, 0.08) 0px, transparent 45%),
+    radial-gradient(at 100% 0%, rgba(0, 85, 150, 0.08) 0px, transparent 45%);
+  color: #F1F5F9;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0F17;
+}
+::-webkit-scrollbar-thumb {
+  background: #252F42;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D91E2A;
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(19, 24, 34, 0.94) 0%, rgba(12, 16, 24, 0.97) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+.glass-panel-hover {
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.glass-panel-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(217, 30, 42, 0.35);
+  box-shadow: 0 16px 36px -12px rgba(217, 30, 42, 0.18);
+}
+
+.cadm-gradient-border {
+  position: relative;
+}
+.cadm-gradient-border::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #D91E2A 0%, #111827 35%, #D91E2A 70%, #005596 100%);
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+}
+
+.nav-btn {
+  border-left: 3px solid transparent;
+}
+.nav-btn.active {
+  background: linear-gradient(90deg, rgba(217, 30, 42, 0.24) 0%, rgba(217, 30, 42, 0.03) 100%);
+  border-left: 3px solid #D91E2A;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Cancha de Básquet Táctica */
+.court-surface {
+  background: radial-gradient(circle at 50% 35%, #1E293B 0%, #0F172A 75%, #090D16 100%);
+  position: relative;
+  user-select: none;
+}
+
+.court-token {
+  cursor: grab;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.court-token:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+}
+
+/* Sliders tácticos */
+input[type="range"] {
+  accent-color: #D91E2A;
+}
+
+/* Encabezados de tabla fijos (Sticky Headers en scroll de página y contenedor) */
+.sticky-header-table thead {
+  position: relative;
+  z-index: 18;
+  will-change: transform;
+}
+.sticky-header-table thead tr {
+  background-color: #0D121D !important;
+}
+.sticky-header-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 18;
+  background-color: #0D121D;
+  border-bottom: 1px solid #1E293B;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sticky-header-table thead th.ts-col-header {
+  background-color: #08221D !important;
+}
+.sticky-header-table thead.is-pinned th {
+  background-color: #101726;
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.9), 0 2px 0 0 rgba(217, 30, 42, 0.75);
+}
+.sticky-header-table thead.is-pinned th.ts-col-header {
+  background-color: #0A2923 !important;
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.9), 0 2px 0 0 rgba(16, 185, 129, 0.85);
+}
+
+/* Indicador sutil y Tooltip Flotante Instantáneo de Abreviaciones Deportivas */
+.abbr-hoverable {
+  cursor: help;
+  text-decoration: underline dotted rgba(148, 163, 184, 0.55);
+  text-underline-offset: 3px;
+}
+.sticky-header-table thead th {
+  cursor: pointer;
+}
+#cadm-glossary-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  max-width: 310px;
+  background: linear-gradient(145deg, rgba(11, 15, 25, 0.98) 0%, rgba(18, 24, 38, 0.98) 100%);
+  border: 1px solid rgba(217, 30, 42, 0.55);
+  box-shadow: 0 14px 34px -6px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+/* Animación de entrada de vistas */
+.view-animate {
+  animation: fadeSlideIn 0.22s ease-out;
+}
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estilos de impresión Historia 6: Exportar a PDF para el Banco de Suplentes */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #0F172A !important;
+  }
+  #sidebar, #topbar-controls, #mobile-bottom-nav, #toast-container, #player-modal, #cmd-modal, .no-print {
+    display: none !important;
+  }
+  #main-content {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  .glass-panel {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    color: #0F172A !important;
+    break-inside: avoid;
+  }
+  .print-header {
+    display: flex !important;
+  }
+  .text-white, .text-slate-100, .text-slate-200, .text-slate-300 {
+    color: #0F172A !important;
+  }
+  .text-slate-400, .text-slate-500 {
+    color: #475569 !important;
+  }
+  table th {
+    background-color: #F1F5F9 !important;
+    color: #0F172A !important;
+    box-shadow: none !important;
+  }
+  .sticky-header-table thead {
+    transform: none !important;
+  }
+  canvas {
+    max-height: 230px !important;
+  }
+}

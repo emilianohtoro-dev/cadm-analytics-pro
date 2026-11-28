@@ -1,0 +1,46 @@
+# =====================================================================
+# C.A.D.M. Analytics Pro - Reglas de Exclusión y Protección (.gitignore)
+# =====================================================================
+
+# Variables de entorno, credenciales y llaves privadas
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+config.local.*
+
+# Datos privados del cuerpo técnico, legajos médicos o scouting reservado
+data/private/
+data/confidential/
+data/medical/
+*confidencial*
+*privado*
+
+# Reportes locales exportados temporalmente por usuarios
+Reporte_Tactico_*.xlsx
+Planilla_Tactica_*.csv
+*.pdf
+
+# Archivos de caché de Python y entornos virtuales
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# Configuraciones locales del sistema operativo o IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.bak

@@ -1,0 +1,24 @@
+{
+  "name": "C.A.D.M. Analytics Pro | Suite Táctica FEBAMBA",
+  "short_name": "CADM Táctico",
+  "description": "Plataforma Web de Analítica Táctica, Scouting y Telemetría Deportiva para el Club Atlético Defensores de Moreno (Torneo Superior CABB / FEBAMBA 2026).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080B10",
+  "theme_color": "#D91E2A",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 260'%3E%3Crect width='240' height='260' rx='44' fill='%230D1118'/%3E%3Cpath d='M22,32 C55,44 90,38 120,14 C150,38 185,44 218,32 C218,125 195,198 120,246 C45,198 22,125 22,32 Z' fill='%23D91E2A' stroke='%23FFFFFF' stroke-width='8'/%3E%3Cpolygon points='20,165 215,38 232,74 35,201' fill='%23FFFFFF'/%3E%3Ctext x='122' y='131' font-family='Georgia,serif' font-size='32' font-weight='bold' fill='%23111111' text-anchor='middle' transform='rotate(-31.5 122 124)'%3EC.A.D.M.%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 260'%3E%3Crect width='240' height='260' rx='44' fill='%230D1118'/%3E%3Cpath d='M22,32 C55,44 90,38 120,14 C150,38 185,44 218,32 C218,125 195,198 120,246 C45,198 22,125 22,32 Z' fill='%23D91E2A' stroke='%23FFFFFF' stroke-width='8'/%3E%3Cpolygon points='20,165 215,38 232,74 35,201' fill='%23FFFFFF'/%3E%3Ctext x='122' y='131' font-family='Georgia,serif' font-size='32' font-weight='bold' fill='%23111111' text-anchor='middle' transform='rotate(-31.5 122 124)'%3EC.A.D.M.%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

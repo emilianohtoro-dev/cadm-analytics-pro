@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="160" height="160">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1118" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M55,40 C88,52 115,46 140,24 C165,46 192,52 225,40 C225,130 202,200 140,246 C78,200 55,130 55,40 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="280" height="280" rx="52" fill="url(#bgGrad)" stroke="#D91E2A" stroke-width="5"/>
+  <g clip-path="url(#shieldClip)">
+    <rect x="40" y="10" width="200" height="250" fill="#111111"/>
+    <rect x="64" y="10" width="22" height="250" fill="#D91E2A"/>
+    <rect x="108" y="10" width="22" height="250" fill="#D91E2A"/>
+    <rect x="152" y="10" width="22" height="250" fill="#D91E2A"/>
+    <rect x="196" y="10" width="22" height="250" fill="#D91E2A"/>
+    <polygon points="40,175 225,52 242,88 55,211" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+    <text x="142" y="141" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="900" fill="#111111" text-anchor="middle" transform="rotate(-31.5 142 134)" letter-spacing="1.5">C.A.D.M.</text>
+  </g>
+  <path d="M55,40 C88,52 115,46 140,24 C165,46 192,52 225,40 C225,130 202,200 140,246 C78,200 55,130 55,40 Z" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+</svg>
