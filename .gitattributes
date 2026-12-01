@@ -1,0 +1,3 @@
+# Forzar fin de línea LF en fuentes crudas y checksums para que SHA-256 sea idéntico en Windows, macOS y Linux CI
+data/raw/*.csv text eol=lf
+data/raw/SHA256SUMS text eol=lf

@@ -1,7 +1,7 @@
 {
   "status": "OK",
-  "timestamp": "2026-12-01 10:58:53",
-  "elapsed_ms": 33.95,
+  "timestamp": "2026-12-01 11:14:28",
+  "elapsed_ms": 40.81,
   "raw_files_count": 5,
   "raw_rows_read": 56,
   "processed_rows_written": 56,
@@ -12,41 +12,41 @@
       "filename": "planilla_cabb_p1_universidad_de_la_matanza.csv",
       "path": "/data/raw/planilla_cabb_p1_universidad_de_la_matanza.csv",
       "checksum_match": true,
-      "sha256": "f5e5808768cd8786...adae2d8f",
-      "sha256_full": "f5e5808768cd878608eef26c1cdcfbd6aedcdaaa3b9ae44a71524a21adae2d8f",
-      "size_bytes": 1763
+      "sha256": "136e072a4c9b37d2...d5c73e9b",
+      "sha256_full": "136e072a4c9b37d26cd1f5b220e1f7ddaadab1515ba60ee5a44553e9d5c73e9b",
+      "size_bytes": 1750
     },
     {
       "filename": "planilla_cabb_p2_deportivo_moron.csv",
       "path": "/data/raw/planilla_cabb_p2_deportivo_moron.csv",
       "checksum_match": true,
-      "sha256": "cc0f76d962310f27...ac9d8876",
-      "sha256_full": "cc0f76d962310f27ff161c2d935ef47a202f9c4dcd6df8551d13898cac9d8876",
-      "size_bytes": 1633
+      "sha256": "cd8c61b5fe03c2b7...a8e58b9c",
+      "sha256_full": "cd8c61b5fe03c2b75b13ac9c06af7900971a0a21b666f5bf7122a255a8e58b9c",
+      "size_bytes": 1620
     },
     {
       "filename": "planilla_cabb_p3_argentino_de_castelar.csv",
       "path": "/data/raw/planilla_cabb_p3_argentino_de_castelar.csv",
       "checksum_match": true,
-      "sha256": "98b2428c424d7dfe...402039b1",
-      "sha256_full": "98b2428c424d7dfeb6f34c4c37464722bc32983cbe261967db318794402039b1",
-      "size_bytes": 1598
+      "sha256": "f27c324d26acf16e...51d24659",
+      "sha256_full": "f27c324d26acf16e870f09b5b759d81127b43c43f09cd47beb37ab6d51d24659",
+      "size_bytes": 1586
     },
     {
       "filename": "planilla_cabb_p4_unitarios_de_marcos_paz.csv",
       "path": "/data/raw/planilla_cabb_p4_unitarios_de_marcos_paz.csv",
       "checksum_match": true,
-      "sha256": "4309af876796f17e...a3acf75f",
-      "sha256_full": "4309af876796f17e3f1fe2f696e64f3e0e435f06fd05f62cb2dad8d1a3acf75f",
-      "size_bytes": 1521
+      "sha256": "01cb38dd0abad7f5...0ee3c18f",
+      "sha256_full": "01cb38dd0abad7f581a6e84d0324d9282cc844f76d6635523e08cde60ee3c18f",
+      "size_bytes": 1510
     },
     {
       "filename": "planilla_cabb_p5_ramos_mejia_ltc.csv",
       "path": "/data/raw/planilla_cabb_p5_ramos_mejia_ltc.csv",
       "checksum_match": true,
-      "sha256": "e7ba8ed48684fa88...4f1ab52a",
-      "sha256_full": "e7ba8ed48684fa88cb110c2bdeef7164b47039aaa263396c875f24b34f1ab52a",
-      "size_bytes": 1550
+      "sha256": "9e61097e1d1dab2d...80e7bdd0",
+      "sha256_full": "9e61097e1d1dab2ddab0344a37c6912eae735a2c34d4fdeaa24f51f680e7bdd0",
+      "size_bytes": 1538
     }
   ],
   "output_csv": "/data/processed/cadm_febamba_processed.csv",
