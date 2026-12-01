@@ -1,0 +1,37 @@
+name: CI — Tests y Linting
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Ejecutar pipeline ETL y verificar SHA256SUMS
+        run: python pipeline_febamba_cadm.py
+
+      - name: Ejecutar suite de pruebas unitarias e integridad
+        run: python -m unittest discover -s tests -v
+
+      - name: Validar script de build portable
+        run: python build_standalone.py
+
+      - name: Instalar y ejecutar Ruff (linter Python)
+        run: |
+          pip install ruff
+          ruff check pipeline_febamba_cadm.py server.py build_standalone.py tests/
