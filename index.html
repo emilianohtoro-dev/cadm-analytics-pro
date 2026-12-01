@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#D91E2A" />
-  <title>C.A.D.M. Analytics Pro v3.5 | Datos Oficiales CABB / FEBAMBA Superior 2026</title>
+  <title>C.A.D.M. Analytics Pro v4.0 | Datos Oficiales CABB / FEBAMBA Superior 2026</title>
   <link rel="manifest" href="manifest.json" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -12,8 +12,8 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <!-- ExcelJS para exportación nativa .XLSX con diseño profesional, colores y múltiples hojas -->
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (versión fijada para estabilidad) -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,8 +46,8 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=3.7" />
-  <script src="data.js?v=3.7"></script>
+  <link rel="stylesheet" href="styles.css?v=4.0" />
+  <script src="data.js?v=4.0"></script>
 </head>
 
 <body class="min-h-screen flex flex-col lg:flex-row selection:bg-cadm-red selection:text-white pb-16 lg:pb-0">
@@ -380,13 +380,13 @@
             </div>
             <div class="mt-3 flex items-baseline justify-between gap-2 flex-wrap">
               <div class="min-w-0">
-                <span id="kpi-top-ts-name" class="text-lg font-extrabold text-white block leading-tight truncate">#15 C. Zapata</span>
-                <span id="kpi-top-ts-role" class="text-xs text-slate-400 block truncate">14 PTS (6/8 T2 · 75%)</span>
+                <span id="kpi-top-ts-name" class="text-lg font-extrabold text-white block leading-tight truncate">-</span>
+                <span id="kpi-top-ts-role" class="text-xs text-slate-400 block truncate">-</span>
               </div>
-              <span id="kpi-top-ts-val" class="text-2xl font-black text-emerald-400 font-mono shrink-0">65.1%</span>
+              <span id="kpi-top-ts-val" class="text-2xl font-black text-emerald-400 font-mono shrink-0">-</span>
             </div>
-            <p class="text-[11px] text-slate-400 mt-2">
-              Seguido por #8 S. Espósito (62.8%) y #9 D. Vallejo (61.0%)
+            <p id="kpi-top-ts-runners" class="text-[11px] text-slate-400 mt-2">
+              Calculado dinámicamente desde actas oficiales CABB
             </p>
           </div>
 
@@ -400,13 +400,13 @@
             </div>
             <div class="mt-3 flex items-baseline justify-between gap-2 flex-wrap">
               <div class="min-w-0">
-                <span id="kpi-top-min-name" class="text-lg font-extrabold text-white block leading-tight truncate">#21 T. Fente</span>
-                <span id="kpi-top-min-avg" class="text-xs text-sky-300 font-mono block truncate">27.4 MIN/PJ (+40 +/-)</span>
+                <span id="kpi-top-min-name" class="text-lg font-extrabold text-white block leading-tight truncate">-</span>
+                <span id="kpi-top-min-avg" class="text-xs text-sky-300 font-mono block truncate">-</span>
               </div>
-              <span id="kpi-total-min" class="text-2xl font-black text-white font-mono shrink-0">137.2m</span>
+              <span id="kpi-total-min" class="text-2xl font-black text-white font-mono shrink-0">-</span>
             </div>
             <p class="text-[11px] text-slate-400 mt-2">
-              Reparto: <strong id="kpi-split-min" class="text-slate-200">62.9% Base / 37.1% Rotación</strong>
+              Reparto: <strong id="kpi-split-min" class="text-slate-200">-</strong>
             </p>
           </div>
 
@@ -421,12 +421,12 @@
             <div class="mt-3 flex items-baseline justify-between gap-2 flex-wrap">
               <div>
                 <span class="text-xs text-slate-400 block">Base vs. Rotación (VAL/40m)</span>
-                <span id="kpi-impact-compare" class="text-lg font-extrabold text-white font-mono">15.1 vs 12.6</span>
+                <span id="kpi-impact-compare" class="text-lg font-extrabold text-white font-mono">-</span>
               </div>
-              <span id="kpi-impact-badge" class="text-[11px] font-bold px-2 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap shrink-0">Espósito 36.1 / Vallejo 24.0</span>
+              <span id="kpi-impact-badge" class="text-[11px] font-bold px-2 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap shrink-0">-</span>
             </div>
-            <p class="text-[11px] text-slate-400 mt-2">
-              Espósito (#8), Vallejo (#9) y Fente (#21) lideran VAL/40m
+            <p id="kpi-impact-sub" class="text-[11px] text-slate-400 mt-2">
+              Líderes VAL/40m según filtro activo
             </p>
           </div>
         </div>
@@ -460,7 +460,7 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-cadm-red"></span>
                   <h4 class="text-sm font-bold text-white uppercase tracking-wide">Gestión de Minutos Jugados en Actas CABB</h4>
                 </div>
-                <p class="text-xs text-slate-400 mt-0.5">Fente (137.2m), Bertoglio (134.1m), Paz Rojas (132.7m), Chaves (120.2m) y Duarte (119.3m)</p>
+                <p id="min-chart-sub" class="text-xs text-slate-400 mt-0.5">Distribución acumulada de minutos en la selección activa</p>
               </div>
               <div class="flex items-center gap-2 text-[10px] font-mono">
                 <span class="flex items-center gap-1 text-red-400"><span class="w-2.5 h-2.5 rounded-sm bg-cadm-red inline-block"></span> Base (5)</span>
@@ -482,7 +482,7 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
                   <h4 class="text-sm font-bold text-white uppercase tracking-wide">Mapa de Cuadrantes: Volumen (FGA/PJ) vs. True Shooting %</h4>
                 </div>
-                <p class="text-xs text-slate-400 mt-0.5">Destaca la altísima eficiencia de Vallejo, Espósito, Fente y Zapata</p>
+                <p id="scatter-chart-sub" class="text-xs text-slate-400 mt-0.5">Relación entre volumen de lanzamientos y eficiencia real (tamaño de muestra visible en tooltip)</p>
               </div>
             </div>
             <div class="h-60 w-full">
@@ -909,8 +909,8 @@
             <div>
               <span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Productividad Estandarizada · Datos Oficiales CABB 2026</span>
               <h3 class="text-lg font-black text-white mt-1">Análisis de "Impacto por 40 Minutos": Quinteto Base vs. Rotación</h3>
-              <p class="text-xs text-slate-400 mt-0.5">
-                Normalización cada 40 minutos en cancha sobre las 5 actas oficiales CABB. Destaca el impacto explosivo de <strong>Santiago Espósito (36.1 VAL/40m)</strong>, <strong>Diego Vallejo (24.0 VAL/40m)</strong>, <strong>Tomás Fente (23.0 VAL/40m)</strong> y <strong>Carlos Zapata (15.8 VAL/40m)</strong>.
+              <p id="rot-intro-summary" class="text-xs text-slate-400 mt-0.5">
+                Normalización cada 40 minutos en cancha sobre las 5 actas oficiales CABB. Las métricas con baja cantidad de minutos o tiros se muestran junto a su tamaño de muestra (PJ y MIN).
               </p>
             </div>
             <div class="flex items-center gap-3 bg-slate-950/80 px-4 py-2.5 rounded-xl border border-slate-800 text-xs font-mono">
@@ -919,6 +919,10 @@
                 <span class="text-amber-300 font-bold">Métrica_40m = (Métrica / MIN_Jugados) × 40</span>
               </div>
             </div>
+          </div>
+          <div class="mt-3 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-200/90 flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0"></i>
+            <span><strong>Criterio estadístico (tamaño de muestra):</strong> las métricas proyectadas cada 40 minutos pueden amplificarse en jugadores con pocos minutos disputados; consultá siempre la muestra real (<code class="text-white">PJ</code> y <code class="text-white">MIN</code>) junto a cada barra.</span>
           </div>
         </div>
 
@@ -959,8 +963,8 @@
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-febamba-blue/20 border border-febamba-blue/40 flex items-center justify-center text-sky-400 font-black shrink-0">2°</div>
                 <div class="min-w-0">
-                  <h4 class="text-base font-extrabold text-white">Unidad de Rotación / Suplentes (10 Jugadores)</h4>
-                  <p class="text-xs text-slate-400 leading-relaxed">Espósito (#8), Vallejo (#9), Baigorria (#6), Zapata (#15), Sierra (#3), Pérez (#12), Martínez (#77), Leal (#14), Pelozo (#12), Rossi (#8)</p>
+                  <h4 class="text-base font-extrabold text-white">Unidad de Rotación / Suplentes</h4>
+                  <p class="text-xs text-slate-400 leading-relaxed">Espósito (#8), Vallejo (#9), Baigorria (#6), Zapata (#15), Sierra (#3), Pérez (#12), Martínez (#77), Leal (#14), Pelozo (#12), Rossi (#8), Ampuero (#3), Murgo (#5)</p>
                 </div>
               </div>
               <span id="rot-sup-min-share" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-febamba-blue/20 text-sky-300 shrink-0 whitespace-nowrap">37.1% de los MIN</span>
@@ -997,7 +1001,7 @@
 
           <div class="glass-panel rounded-2xl p-5">
             <h4 class="text-sm font-bold text-white uppercase tracking-wide mb-1">Ranking Individual de Valoración y Puntos cada 40 Minutos (CABB)</h4>
-            <p class="text-xs text-slate-400 mb-4">Liderado por #8 S. Espósito (36.1 VAL/40m), #9 D. Vallejo (24.0) y #21 T. Fente (23.0)</p>
+            <p id="rot-ranking-sub" class="text-xs text-slate-400 mb-4">Ordenado por VAL/40m sobre jugadores con minutos registrados (incluye muestra PJ / MIN)</p>
             <div class="h-64">
               <canvas id="chartImpactPlayers"></canvas>
             </div>
@@ -1023,7 +1027,7 @@
                     <span id="lbl-slider-cabrera" class="font-mono text-amber-400">+5 min/PJ</span>
                   </div>
                   <input id="slider-cabrera" type="range" min="0" max="8" step="1" value="5" oninput="updateMinutesSimulator()" class="w-full" />
-                  <span class="text-[10px] text-slate-400 block mt-1">36.1 VAL/40m · 62.8% TS%</span>
+                  <span id="sim-sub-esposito" class="text-[10px] text-slate-400 block mt-1">-</span>
                 </div>
 
                 <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
@@ -1032,7 +1036,7 @@
                     <span id="lbl-slider-villalba" class="font-mono text-amber-400">+4 min/PJ</span>
                   </div>
                   <input id="slider-villalba" type="range" min="0" max="8" step="1" value="4" oninput="updateMinutesSimulator()" class="w-full" />
-                  <span class="text-[10px] text-slate-400 block mt-1">24.0 VAL/40m · 61.0% TS%</span>
+                  <span id="sim-sub-vallejo" class="text-[10px] text-slate-400 block mt-1">-</span>
                 </div>
 
                 <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
@@ -1041,7 +1045,7 @@
                     <span id="lbl-slider-ferreyra" class="font-mono text-amber-400">+4 min/PJ</span>
                   </div>
                   <input id="slider-ferreyra" type="range" min="0" max="8" step="1" value="4" oninput="updateMinutesSimulator()" class="w-full" />
-                  <span class="text-[10px] text-slate-400 block mt-1">15.8 VAL/40m · 65.1% TS%</span>
+                  <span id="sim-sub-zapata" class="text-[10px] text-slate-400 block mt-1">-</span>
                 </div>
               </div>
             </div>
@@ -1050,16 +1054,19 @@
               <span class="text-[10px] font-mono uppercase text-emerald-400 block">Proyección Táctica en Cierre de Partido</span>
               <div class="flex justify-between items-center border-b border-slate-800 pb-2">
                 <span class="text-slate-400">Impacto Neto en Valoración:</span>
-                <span id="sim-rot-val-gain" class="font-mono font-bold text-emerald-400">+14.8 VAL en 5 PJ</span>
+                <span id="sim-rot-val-gain" class="font-mono font-bold text-emerald-400">-</span>
               </div>
               <div class="flex justify-between items-center border-b border-slate-800 pb-2">
                 <span class="text-slate-400">Alivio de Fatiga 4°C / OT:</span>
-                <span id="sim-rot-fatigue" class="font-mono font-bold text-sky-400">-26% Fatiga Cierre</span>
+                <span id="sim-rot-fatigue" class="font-mono font-bold text-sky-400">-</span>
               </div>
-              <div class="flex justify-between items-center">
+              <div class="flex justify-between items-center border-b border-slate-800 pb-2">
                 <span class="text-slate-400">Carga Ajustada Base:</span>
-                <span id="sim-rot-new-load" class="font-mono text-slate-200">Chaves 27.0m · Paz Rojas 24.5m</span>
+                <span id="sim-rot-new-load" class="font-mono text-slate-200">-</span>
               </div>
+              <p class="text-[10px] text-slate-400 leading-snug pt-0.5">
+                <strong>Supuesto del simulador:</strong> proyección lineal de referencia; asume rendimiento por minuto constante al sumar minutos y no modela fatiga acumulada, emparejamientos ni ajustes del rival.
+              </p>
             </div>
           </div>
         </div>
@@ -1190,6 +1197,12 @@
     </button>
   </nav>
 
-  <script src="app.js?v=3.7"></script>
+  <script src="js/state.js?v=4.0"></script>
+  <script src="js/charts.js?v=4.0"></script>
+  <script src="js/dashboard.js?v=4.0"></script>
+  <script src="js/court.js?v=4.0"></script>
+  <script src="js/export.js?v=4.0"></script>
+  <script src="js/tooltips.js?v=4.0"></script>
+  <script src="js/main.js?v=4.0"></script>
 </body>
 </html>

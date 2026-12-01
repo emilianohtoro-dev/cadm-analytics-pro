@@ -1,10 +1,16 @@
-const CACHE_NAME = 'cadm-analytics-pro-v3.5-real-cabb';
+const CACHE_NAME = 'cadm-analytics-pro-v4.0-real-cabb';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './data.js',
-  './app.js',
+  './js/state.js',
+  './js/charts.js',
+  './js/dashboard.js',
+  './js/court.js',
+  './js/export.js',
+  './js/tooltips.js',
+  './js/main.js',
   './manifest.json'
 ];
 
