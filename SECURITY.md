@@ -1,33 +1,27 @@
-# 🔒 Política de Seguridad, Gobernanza de Datos y Control de Acceso
+# 🔒 Seguridad y Gobernanza de Datos
 
-## 1. Clasificación de la Información
+Este documento describe únicamente las prácticas verificables implementadas en **C.A.D.M. Analytics Pro**.
 
-**C.A.D.M. Analytics Pro** separa estrictamente los datos deportivos públicos de los datos internos o sensibles del club:
+## 1. Origen y Naturaleza de los Datos
 
-| Nivel de Acceso | Tipo de Información | Estado en el Repositorio |
-| :--- | :--- | :--- |
-| **Nivel 1 — Público / Oficial (CABB & FEBAMBA)** | Estadísticas de actas oficiales de partido (puntos, tiros, rebotes, asistencias, valoración, minutos) y tabla de posiciones del Torneo Superior 2026. | ✅ **Incluido** en `/data/raw/` (solo lectura) y `/data/processed/`. |
-| **Nivel 2 — Interno del Cuerpo Técnico** | Reportes tácticos personalizados exportados durante la semana (`.xlsx`, `.pdf`), notas privadas de vestuario y ajustes en `localStorage`. | 🛡️ **Local al dispositivo del entrenador** (bloqueado en `.gitignore`, no se sube a servidores externos). |
-| **Nivel 3 — Confidencial / Sensible** | Datos personales de jugadores (DNI, teléfonos, domicilios, fichas médicas, contratos o credenciales de acceso). | 🚫 **Estrictamente excluido**. Ningún archivo del proyecto almacena ni transmite datos personales o sensibles. |
+- El repositorio utiliza **estadísticas deportivas públicas de actas oficiales** de competición (**CABB / FEBAMBA — Torneo Superior 2026**) correspondientes al plantel de Primera División (Mayores Masculino) del Club Atlético Defensores de Moreno y sus rivales en la muestra de 5 partidos.
+- No se almacenan ni procesan documentos de identidad (DNI), teléfonos, domicilios, historias clínicas, fichas médicas ni credenciales personales.
+- El equipo cuenta con acceso directo al contexto deportivo a través de **Tomás Fente**, jugador del plantel Superior de C.A.D.M.
 
----
+## 2. Verificación de Integridad en Fuentes Crudas (`/data/raw`)
 
-## 2. Inmutabilidad de Fuentes Oficiales (`/data/raw`)
+- Los 5 CSV oficiales en `data/raw/planilla_cabb_p*.csv` son leídos en modo **solo lectura** por `pipeline_febamba_cadm.py` (el script no escribe ni regenera esos archivos).
+- Cada ejecución del pipeline calcula el hash **SHA-256** de cada CSV y lo compara contra los valores esperados en [`data/raw/SHA256SUMS`](data/raw/SHA256SUMS). Si algún archivo falta o fue alterado, el pipeline detiene el proceso lanzando un `ValueError`.
+- La suite `tests/test_pipeline.py` verifica automáticamente tanto el funcionamiento de `verify_raw_checksums()` ante manipulaciones como el cuadre exacto de las sumas individuales contra los totales oficiales del acta (`cadmTotals`).
 
-- Los archivos originales de las actas oficiales CABB ubicados en `/data/raw/*.csv` se protegen automáticamente en **Modo Solo Lectura (`CHMOD 444`)**.
-- Cada ejecución de `pipeline_febamba_cadm.py` verifica la firma criptográfica **SHA-256** de las 5 planillas antes de generar `/data/processed/cadm_febamba_processed.csv`, garantizando que las actas originales jamás sean alteradas accidentalmente.
+## 3. Ejecución Local y Almacenamiento en Navegador
 
----
+- Los filtros interactivos, simuladores de quintetos, dibujos de pizarra y exportación a Excel (`.XLSX`) y PDF se ejecutan íntegramente en el navegador del usuario (`JavaScript` client-side) o mediante el servidor local (`http://localhost:8050`).
+- La configuración del quinteto activo se guarda únicamente en `localStorage` del navegador local; no se envían telemetrías ni dibujos tácticos a servidores propios ni de terceros (salvo la descarga de librerías frontend estáticas desde sus respectivos CDNs públicos).
 
-## 3. Ejecución 100% Client-Side / Local (Zero Cloud Leak)
+## 4. Higiene del Repositorio (`.gitignore`)
 
-- Los módulos de pizarra táctica, simulación de quintetos, comparador cara a cara y exportación a Excel (`.XLSX`) / PDF se ejecutan íntegramente en el navegador del usuario o en el servidor local (`localhost:8050`).
-- No se envían telemetrías ni estrategias del equipo a servidores de terceros.
-
----
-
-## 4. Limitaciones de Acceso y Protección del Repositorio en GitHub
-
-- **Control de Escritura:** Solo el propietario del portafolio (`@emilianohtoro-dev`) posee permisos de escritura (`push` / `admin`) sobre el repositorio.
-- **Protección contra Fugas (`.gitignore`):** Cualquier archivo `.env`, clave (`*.key`, `*.pem`), carpeta `data/private/`, `data/medical/` o reporte exportado (`Reporte_Tactico_*.xlsx`) queda automáticamente bloqueado antes de cualquier commit.
-- **Reporte de Vulnerabilidades:** Si detectás algún problema de seguridad o exposición involuntaria de datos, por favor abrí un issue o contactá directamente al autor del repositorio.
+El archivo [`.gitignore`](.gitignore) bloquea de forma preventiva el versionado accidental de:
+- Variables de entorno (`.env`, `.env.*`), claves privadas (`*.key`, `*.pem`, `*.p12`, `*.pfx`) y carpetas locales `secrets/` o `credentials/`.
+- Carpetas reservadas para uso interno (`data/private/`, `data/confidential/`, `data/medical/`).
+- Reportes generados localmente al usar la app (`Reporte_Tactico_*.xlsx`, `Planilla_Tactica_*.csv`, `*.pdf`).
