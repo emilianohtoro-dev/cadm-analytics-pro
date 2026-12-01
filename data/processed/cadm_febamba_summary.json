@@ -1,17 +1,17 @@
 {
   "status": "OK",
-  "timestamp": "2026-11-27 15:02:10",
-  "elapsed_ms": 44.61,
-  "rnf3_compliant": true,
+  "timestamp": "2026-12-01 10:58:53",
+  "elapsed_ms": 33.95,
   "raw_files_count": 5,
   "raw_rows_read": 56,
   "processed_rows_written": 56,
-  "raw_immutability_verified": true,
+  "checksums_verified": true,
+  "checksum_source": "data/raw/SHA256SUMS",
   "raw_audit": [
     {
       "filename": "planilla_cabb_p1_universidad_de_la_matanza.csv",
       "path": "/data/raw/planilla_cabb_p1_universidad_de_la_matanza.csv",
-      "read_only": true,
+      "checksum_match": true,
       "sha256": "f5e5808768cd8786...adae2d8f",
       "sha256_full": "f5e5808768cd878608eef26c1cdcfbd6aedcdaaa3b9ae44a71524a21adae2d8f",
       "size_bytes": 1763
@@ -19,7 +19,7 @@
     {
       "filename": "planilla_cabb_p2_deportivo_moron.csv",
       "path": "/data/raw/planilla_cabb_p2_deportivo_moron.csv",
-      "read_only": true,
+      "checksum_match": true,
       "sha256": "cc0f76d962310f27...ac9d8876",
       "sha256_full": "cc0f76d962310f27ff161c2d935ef47a202f9c4dcd6df8551d13898cac9d8876",
       "size_bytes": 1633
@@ -27,7 +27,7 @@
     {
       "filename": "planilla_cabb_p3_argentino_de_castelar.csv",
       "path": "/data/raw/planilla_cabb_p3_argentino_de_castelar.csv",
-      "read_only": true,
+      "checksum_match": true,
       "sha256": "98b2428c424d7dfe...402039b1",
       "sha256_full": "98b2428c424d7dfeb6f34c4c37464722bc32983cbe261967db318794402039b1",
       "size_bytes": 1598
@@ -35,7 +35,7 @@
     {
       "filename": "planilla_cabb_p4_unitarios_de_marcos_paz.csv",
       "path": "/data/raw/planilla_cabb_p4_unitarios_de_marcos_paz.csv",
-      "read_only": true,
+      "checksum_match": true,
       "sha256": "4309af876796f17e...a3acf75f",
       "sha256_full": "4309af876796f17e3f1fe2f696e64f3e0e435f06fd05f62cb2dad8d1a3acf75f",
       "size_bytes": 1521
@@ -43,11 +43,12 @@
     {
       "filename": "planilla_cabb_p5_ramos_mejia_ltc.csv",
       "path": "/data/raw/planilla_cabb_p5_ramos_mejia_ltc.csv",
-      "read_only": true,
+      "checksum_match": true,
       "sha256": "e7ba8ed48684fa88...4f1ab52a",
       "sha256_full": "e7ba8ed48684fa88cb110c2bdeef7164b47039aaa263396c875f24b34f1ab52a",
       "size_bytes": 1550
     }
   ],
-  "output_csv": "/data/processed/cadm_febamba_processed.csv"
+  "output_csv": "/data/processed/cadm_febamba_processed.csv",
+  "output_js": "/data.js"
 }
