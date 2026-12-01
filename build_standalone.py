@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Empaquetador de Versión Portable (Single-File App) para C.A.D.M. Analytics Pro.
 

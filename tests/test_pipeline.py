@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Pruebas unitarias y de integridad para el pipeline ETL CABB / FEBAMBA."""
 
 from __future__ import annotations

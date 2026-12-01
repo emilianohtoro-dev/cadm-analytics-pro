@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 C.A.D.M. Analytics Pro - Pipeline Oficial ETL CABB / FEBAMBA SUPERIOR 2026.
 
@@ -454,7 +453,7 @@ def ejecutar_pipeline_febamba() -> dict:
     raw_rows: list[dict] = []
     for audit_item in raw_audit:
         rf = RAW_DIR / audit_item["filename"]
-        with open(rf, "r", encoding="utf-8") as f:
+        with open(rf, encoding="utf-8") as f:
             reader = csv.DictReader(f)
             for row in reader:
                 raw_rows.append(row)

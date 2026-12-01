@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Servidor Web Local para C.A.D.M. Analytics Pro (CABB / FEBAMBA Superior 2026).
 
