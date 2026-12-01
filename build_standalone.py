@@ -2,49 +2,57 @@
 # -*- coding: utf-8 -*-
 """
 Empaquetador de Versión Portable (Single-File App) para C.A.D.M. Analytics Pro.
-Combina index.html + styles.css + data.js + app.js en un único archivo autónomo
-listo para abrir con doble clic desde cualquier dispositivo sin requerir servidor.
+
+Equipo: Emiliano Toro · Juliana Monvale · Tomás Fente
+Combina index.html, styles.css, data.js y los módulos JavaScript del proyecto
+en un único archivo autónomo (tablero_tactico_cadm_febamba_app.html).
+Nota: los estilos Tailwind y librerías (Chart.js, ExcelJS, Lucide) se cargan desde CDN.
 """
+
+from __future__ import annotations
 
 import pathlib
 import re
-import sys
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent
 
-html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
-css = (BASE_DIR / "styles.css").read_text(encoding="utf-8")
-data_js = (BASE_DIR / "data.js").read_text(encoding="utf-8")
-app_js = (BASE_DIR / "app.js").read_text(encoding="utf-8")
 
-bundled = re.sub(
-    r'<link rel="stylesheet" href="styles\.css[^"]*" />',
-    lambda _: f"<style>\n{css}\n</style>",
-    html
-)
-bundled = re.sub(
-    r'<script src="data\.js[^"]*"></script>',
-    lambda _: f"<script>\n{data_js}\n</script>",
-    bundled
-)
-bundled = re.sub(
-    r'<script src="app\.js[^"]*"></script>',
-    lambda _: f"<script>\n{app_js}\n</script>",
-    bundled
-)
+def build_standalone() -> pathlib.Path:
+    """Incrusta CSS y JS locales dentro de index.html y escribe tablero_tactico_cadm_febamba_app.html."""
+    html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    css = (BASE_DIR / "styles.css").read_text(encoding="utf-8")
+    data_js = (BASE_DIR / "data.js").read_text(encoding="utf-8")
 
-targets = [
-    BASE_DIR / "tablero_tactico_cadm_febamba_app.html",
-]
+    bundled = re.sub(
+        r'<link rel="stylesheet" href="styles\.css[^"]*"\s*/?>',
+        lambda _: f"<style>\n{css}\n</style>",
+        html,
+    )
+    bundled = re.sub(
+        r'<script src="data\.js[^"]*"></script>',
+        lambda _: f"<script>\n{data_js}\n</script>",
+        bundled,
+    )
 
-if "--sync-downloads" in sys.argv:
-    dl_dir = pathlib.Path.home() / "Downloads"
-    if dl_dir.exists():
-        targets.extend([
-            dl_dir / "tablero_t_ctico_c_a_d_m_febamba.html",
-            dl_dir / "tablero_t_ctico_c_a_d_m_febamba_app.html",
-        ])
+    def _inline_script(match: re.Match[str]) -> str:
+        src = match.group(1)
+        script_path = BASE_DIR / src
+        if not script_path.exists():
+            return match.group(0)
+        content = script_path.read_text(encoding="utf-8")
+        return f"<script>\n// --- {src} ---\n{content}\n</script>"
 
-for t in targets:
-    t.write_text(bundled, encoding="utf-8")
-    print(f"[OK] Generado: {t.name} ({t.stat().st_size:,} bytes)")
+    bundled = re.sub(
+        r'<script src="((?:js/)?[a-zA-Z0-9_.-]+\.js)(?:\?[^"]*)?"></script>',
+        _inline_script,
+        bundled,
+    )
+
+    out_path = BASE_DIR / "tablero_tactico_cadm_febamba_app.html"
+    out_path.write_text(bundled, encoding="utf-8")
+    print(f"[OK] Generado: {out_path.name} ({out_path.stat().st_size:,} bytes)")
+    return out_path
+
+
+if __name__ == "__main__":
+    build_standalone()
